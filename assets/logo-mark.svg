@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="16" fill="#13201A"/>
+  <!-- three ascending bars: growth + the "three lines of defense" governance model, -->
+  <!-- arranged so their tops trace the crossbar of a T and the tallest bar's stem reads as the T's stem -->
+  <rect x="26" y="70" width="14" height="28" fill="#DDA458"/>
+  <rect x="53" y="54" width="14" height="44" fill="#EFE3CA"/>
+  <rect x="80" y="34" width="14" height="64" fill="#A0742E"/>
+  <circle cx="87" cy="24" r="6" fill="#EFE3CA"/>
+</svg>

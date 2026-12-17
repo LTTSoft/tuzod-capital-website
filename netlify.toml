@@ -1,0 +1,34 @@
+# TUZOD Capital — Netlify configuration
+# This is a plain static site (no build step): Netlify just serves the
+# files as-is. This file only adds caching + basic security headers and
+# tells Netlify where the custom 404 page is.
+
+[build]
+  publish = "."
+  # no "command" — nothing to compile, just serve the files
+
+[[headers]]
+  # CSS/JS/fonts/images rarely change without a new filename in most setups;
+  # here they DO sometimes change in place, so we cache for a day (not a
+  # year) to balance speed with picking up future edits reasonably fast.
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
